@@ -2531,6 +2531,30 @@ html { padding:0; } body { -webkit-text-size-adjust:100%; }
   }
   function nav(hash) { try { if (location.hash !== hash) history.pushState(null, "", hash); } catch (e) {} route(hash); }
 
+  // ---------- W053：滑鼠側鍵（上一頁／下一頁）依游標所在版面（閱讀／搜尋／科判）接續剛才的跳轉 ----------
+  var PH={read:{b:[],f:[]},chart:{b:[],f:[]}},phBusy=false;
+  function phSnap(){var m=$("main");return {view:S.view,juan:S.juan,cur:S.cur,q:S.view==="s"?lastQ:"",pp:S.ppage,sy:window.scrollY,sl:m?m.scrollLeft:0,st:m?m.scrollTop:0};}
+  function phKey(o){return o.view+"|"+o.juan+"|"+o.cur+"|"+o.q;}
+  function phRec(pane){if(phBusy)return;var st=PH[pane],sn=phSnap(),top=st.b[st.b.length-1];if(top&&phKey(top)===phKey(sn)){top.sy=sn.sy;top.sl=sn.sl;top.st=sn.st;return;}st.b.push(sn);if(st.b.length>60)st.b.shift();st.f.length=0;}
+  function phGo(pane,dir){var st=PH[pane],from=dir<0?st.b:st.f,to=dir<0?st.f:st.b;if(!from.length)return false;
+    var sn=from.pop();to.push(phSnap());phBusy=true;
+    try{
+      if(sn.view==="s"&&sn.q){$("q").value=sn.q;search(sn.q);}
+      else if(sn.cur!=null&&N[sn.cur]){focusNode(sn.cur,pane==="chart"?"panel":"go",pane==="chart"?(sn.pp||APPEAR[sn.cur]||OWN[sn.cur]):null);if(window.__embFollow)try{window.__embFollow(sn.cur,N[sn.cur][6]);}catch(e){}}
+      else openText(sn.juan||1);
+    }catch(e){}
+    var back=function(){window.scrollTo(sn.sy,0);var m=$("main");if(m&&pane==="read"){m.scrollLeft=sn.sl;m.scrollTop=sn.st;}};
+    if(pane==="read"){setTimeout(back,150);setTimeout(back,500);}
+    setTimeout(function(){phBusy=false;},700);return true;}
+  function phPane(t){if(!t||!t.closest)return null;if(document.querySelector("#kmap:not(.km-emb):not([hidden])"))return null;if(t.closest("#panel,#kmap.km-emb"))return "chart";if(t.closest("#main,#rail,#article"))return "read";return null;}
+  document.addEventListener("click",function(e){var t=e.target;if(!t.closest||phBusy)return;
+    if(t.closest(".results a.hit,[data-juan-go],#juans a,.rol a,.kn[data-kn],#pageJump"))phRec("read");
+    if(t.closest(".kn[data-kn],#pzoom [data-id],.head [data-id]"))phRec("chart");},true);
+  document.addEventListener("submit",function(e){if(e.target&&e.target.id==="searchForm")phRec("read");},true);
+  (function(){var oe=window.__embGo;if(oe)window.__embGo=function(i){phRec("chart");return oe(i);};})();
+  function phMouse(e){if(e.button!==3&&e.button!==4)return;var pane=phPane(e.target);if(!pane)return;var dir=e.button===3?-1:1,st=PH[pane];if(!(dir<0?st.b:st.f).length)return;e.preventDefault();e.stopPropagation();if(e.type==="mouseup")phGo(pane,dir);}
+  ["mousedown","mouseup","auxclick"].forEach(function(n){document.addEventListener(n,phMouse,true);});
+
   // ---------- PDF ----------
   var pdfBytes = null;
   function openDl(on) { if(lockedSub && (lockedSub!=="dl" || !on))return;
@@ -5670,6 +5694,7 @@ box.querySelector('.km-tour-off').addEventListener('change',function(){try{if(th
         mmWire();
         box.addEventListener('pointerleave',function(){if(emb&&!embSync&&selI>=0){selI=-1;req();}});
         document.addEventListener('dblclick',function(e){if(!emb||!box||box.hidden||box.contains(e.target))return;embForce=true;embLast=null;},true);
+        window.__embFollow=function(c,j){if(!emb||!box||box.hidden||!model||!model.n||!NN[c]||c>=VR)return;embSkip=0;embLast={c:c,e:edKey,j:j};embForce=false;followJourney(c,j);};
         // W053：電腦版單擊正文標題，右側半頁科判圖立即展開該標題的脈絡（上層祖先），即使鎖定／未開自動追蹤也一樣。
         document.addEventListener('click',function(e){if(!emb||!box||box.hidden||!e.target.closest)return;var kn=e.target.closest('.reading-volume .txt .kn[data-kn]');if(!kn||kn.closest('.linked-heading'))return;var c=+kn.dataset.kn,j=+kn.closest('.reading-volume').dataset.juan;if(!(c>=0)||!NN[c]||c>=VR||!model||!model.n)return;embSkip=0;embLast={c:c,e:edKey,j:j};embForce=false;try{followJourney(c,j);}catch(x){}});
         box.querySelector('.km-eopt').addEventListener('click',function(e){var b=e.target.closest('[data-eo]');if(!b)return;e.stopPropagation();var k=b.dataset.eo;
