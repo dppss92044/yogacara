@@ -7877,17 +7877,13 @@ window.__updAnim=function(){
   if(document.getElementById('updAnim'))return;
   var touch=!!window.__mobile22Device||navigator.maxTouchPoints>0;
   var PAGES=[
-    {ts:'v2.4.0',h:'新增「單卷」按鍵',stage:'one',
-     li:['#點按','按下，只顯示單卷科判。','再按，回到全圖科判。','#灰色虛線','不是本卷內容，但有相關。']},
-    {ts:'v2.4.0',h:'bug 修正',stage:'track',
-     li:['開鎖時，上下滾動，展開或收起科判。','滾動時，頁面更穩定。']},
     {ts:'v2.4.0',h:'點一下標題，展開科判脈絡',stage:'click',mine:1,TX:[1.5,5.5],
      li:['原本：點一下，科判欄不動。','現在：點一下，科判欄展開脈絡。']},
     {ts:'v2.4.0',h:'滑鼠上一頁／下一頁',stage:'nav',mine:1,TX:[2.6,6.6],
      li:['原本：側鍵上一頁，會離開頁面。','現在：游標在哪個版面，就回到那個版面跳轉前的樣子。']}
   ];
   var el=document.createElement('div');el.className='ua ha'+(touch?' mobile22':'');el.id='updAnim';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','v2.4.0 更新');
-  el.innerHTML='<div class="ua-card ha-card bf-scope" style="position:relative"><div class="ua-off" style="position:absolute;top:16px;right:20px;font-size:11px;line-height:1.3;color:var(--muted,#888);opacity:.85">關閉版本通知：設定/版本/關閉</div><div class="ua-ts"></div><h3 class="ha-h"></h3><div class="bf-stage" aria-hidden="true"></div><ul class="bf-list"></ul><div class="ua-b ha-b"><button type="button" data-u="prev">上一頁</button><div class="bf-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div><button type="button" class="go" data-u="next">下一頁</button></div></div>';
+  el.innerHTML='<div class="ua-card ha-card bf-scope" style="position:relative"><div class="ua-off" style="position:absolute;top:16px;right:20px;font-size:11px;line-height:1.3;color:var(--muted,#888);opacity:.85">關閉版本通知：設定/版本/關閉</div><div class="ua-ts"></div><h3 class="ha-h"></h3><div class="bf-stage" aria-hidden="true"></div><ul class="bf-list"></ul><div class="ua-b ha-b"><button type="button" data-u="prev">上一頁</button><div class="bf-dots" aria-hidden="true"><i></i><i></i></div><button type="button" class="go" data-u="next">下一頁</button></div></div>';
   var idx=0,previousFocus=document.activeElement;
   var raf=0,t0=0;function mix(a,b,k){return a+(b-a)*k;}function seg(t,pts){for(var q=0;q<pts.length-1;q++){var A=pts[q],B=pts[q+1];if(t>=A[0]&&t<=B[0])return mix(A[1],B[1],B[0]===A[0]?1:(t-A[0])/(B[0]-A[0]));}return pts[pts.length-1][1];}
   function tickAnim(now){if(!el.isConnected)return;var t=(now-t0)/1000,c=t%4/4,$=function(q){return el.querySelectorAll(q);};
@@ -7911,43 +7907,37 @@ window.__updAnim=function(){
     $('[data-k=u1] .ha-body').forEach(function(x){x.style.transform='translateY('+(-18*seg(c,[[0,0],[.1,0],[.45,1],[.55,1],[.9,0],[1,0]]))+'px)';});$('.bf-up').forEach(function(x){x.style.setProperty('animation','none','important');x.style.opacity=seg(c,[[0,0],[.52,0],[.6,1],[.85,1],[.92,0],[1,0]]);});
     raf=requestAnimationFrame(tickAnim);}
   function show(i){t0=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(tickAnim);idx=i;var P=PAGES[i];el.querySelector('.ua-ts').textContent=P.ts;el.querySelector('.ha-h').textContent=P.h;var stg=el.querySelector('.bf-stage');stg.innerHTML='<div class="ha-st bf-screen" data-k="u'+i+'">'+(window.__haScreen?window.__haScreen():'')+'</div>';var mp=stg.querySelector('.ha-map');if(mp){mp.querySelectorAll('.ha-vt,.ha-lbl').forEach(function(x){x.remove();});mp.insertAdjacentHTML('beforeend','<div class="bfv">'+(P.stage==='one'?'<s class="bp bp-dash" style="left:80%;top:32px"></s><s class="bp bp-hl" style="left:58%;top:32px"></s><s class="bp " style="left:58%;top:70px"></s><s class="bp " style="left:36%;top:32px"></s><s class="bp " style="left:36%;top:70px"></s><span class="bfs-other"><s class="bp " style="left:58%;top:108px"></s><s class="bp " style="left:14%;top:32px"></s><s class="bp " style="left:14%;top:70px"></s><s class="bp " style="left:14%;top:108px"></s></span><span class="bfs-btn"><b>單卷</b></span>':'<s class="bp " style="left:80%;top:32px"></s><s class="bp bp-a" style="left:58%;top:32px"></s><s class="bp " style="left:58%;top:70px"></s><span class="bf-kid"><s class="bp bp-k" style="left:36%;top:32px"></s><s class="bp " style="left:36%;top:70px"></s></span><b class="bf-down bfa">↓</b><b class="bf-up bfa">↑</b>')+'</div>');}if(P.stage==='one')stg.querySelector('.ha-st').insertAdjacentHTML('beforeend',((window.__mobile22Device||navigator.maxTouchPoints>0)?'<span class="bf-cur ua-cur gesture-3d-finger" style="width:32px!important;height:64px!important;margin:-4px 0 0 -16px!important;filter:none"></span>':'<span class="bf-cur ua-cur"><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.5L10 19z" fill="#fff" stroke="#222" stroke-width="1.5" stroke-linejoin="round"/></svg></span>'));var gs=stg.querySelectorAll('.ha-grid s');gs.forEach(function(x){x.classList.remove('v7');});if(P.stage==='one'&&gs[10]){gs[10].classList.add('bfs-g11');}if(P.stage==='track'){var ln=stg.querySelector('.ha-body .hit');if(ln)ln.classList.add('bf-hit');var bar=stg.querySelector('.ha-txt');if(bar)bar.insertAdjacentHTML('beforeend','<span class="bf-lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path class="bf-shk-c" d="M8 11V8a4 4 0 0 1 8 0v3"/><path class="bf-shk-o" d="M8 11V8a4 4 0 0 1 7.5-1.8"/></svg></span>');stg.querySelector('.ha-st').insertAdjacentHTML('beforeend','<span class="bf-cur"><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.5L10 19z" fill="#fff" stroke="#222" stroke-width="1.5" stroke-linejoin="round"/></svg></span>');}var list=el.querySelector('.bf-list');list.replaceChildren();P.li.forEach(function(t,k){var li=document.createElement('li');if(t.charAt(0)==='#'){li.className='bf-sub';t=t.slice(1);}li.textContent=t;li.style.animationDelay=(0.3+k*0.45)+'s';list.appendChild(li);});el.querySelectorAll('.bf-dots i').forEach(function(d,k){d.classList.toggle('on',k===i);});var pv=el.querySelector('[data-u=prev]'),nx=el.querySelector('[data-u=next]');pv.textContent=i?'上一頁':'重播';nx.textContent=i<PAGES.length-1?'下一頁':'知道了';}
-  // W053：before／after 對照頁（點一下標題展開脈絡、滑鼠側鍵上一頁／下一頁）。先動畫、字逐行出現；循環播放原本→現在。
+  // W053：before／after 對照頁。左欄「原本」、右欄「現在」同畫面；講到的那欄亮起，還沒講到的變暗。
   var baseShow=show;
   show=function(i){baseShow(i);var P=PAGES[i];if(!P.mine)return;var nav=P.stage==='nav';
-    var bar=function(w,c){return '<i style="display:block;height:6px;border-radius:3px;margin:7px 0;width:'+w+'%;background:'+(c||'rgba(0,0,0,.14)')+'"></i>';};
-    var node=function(k,t){return '<div class="mk-n" data-n="'+k+'" style="position:absolute;left:50%;top:'+(10+k*40)+'px;transform:translateX(-50%);min-width:64px;white-space:nowrap;padding:5px 8px;border:1px solid rgba(0,0,0,.35);border-radius:6px;font:14px/1.3 var(--ui);text-align:center;background:#fff;color:#222">'+t+'</div>';};
+    var bar=function(w){return '<i style="display:block;height:5px;border-radius:3px;margin:6px 0;width:'+w+'%;background:rgba(0,0,0,.14)"></i>';};
+    var node=function(k,t){return '<div class="mk-n" data-n="'+k+'" style="position:absolute;left:50%;top:'+(8+k*36)+'px;transform:translateX(-50%);min-width:56px;white-space:nowrap;padding:3px 6px;border:1px solid rgba(0,0,0,.35);border-radius:6px;font:13px/1.3 var(--ui);text-align:center;background:#fff;color:#222">'+t+'</div>';};
     var heads=nav?['甲一','乙三','庚一']:['甲一','丙二','庚一'];
-    var left='<div class="mk-L" style="position:absolute;left:4%;top:50px;width:42%;height:140px;border:1px solid rgba(0,0,0,.3);border-radius:8px;padding:4px 12px;box-sizing:border-box;background:#fff"><div style="position:absolute;top:-22px;left:0;font:13px var(--ui);color:#777">正文</div>'+
-      heads.map(function(h,k){return '<div class="mk-h" data-h="'+k+'" style="font:15px/1.4 var(--ui);margin-top:'+(k?2:0)+'px;padding:1px 6px;border-radius:4px;color:#222;display:inline-block">'+h+'</div>'+bar(70+k*8);}).join('')+'<div class="mk-out" style="position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(235,235,235,.95);border-radius:8px;font:14px var(--ui);color:#555">離開了這個頁面</div></div>';
-    var right='<div class="mk-R" style="position:absolute;left:54%;top:50px;width:42%;height:140px;border:1px solid rgba(0,0,0,.3);border-radius:8px;box-sizing:border-box;background:#fff"><div style="position:absolute;top:-22px;left:0;font:13px var(--ui);color:#777">科判</div>'+node(0,nav?'甲一':'瑜伽師地論')+node(1,nav?'乙三':'庚層')+node(2,nav?'庚一':'庚一')+'<div class="mk-s" style="position:absolute;left:50%;top:48px;transform:translateX(-50%);font:13px var(--ui);color:#888">（分九）</div></div>';
-    var cur='<svg class="mk-cur" viewBox="0 0 24 24" style="position:absolute;width:22px;height:22px;z-index:6;filter:drop-shadow(0 1px 2px #0004)"><path d="M5 3l14 8-6 1.5L10 19z" fill="#fff" stroke="#222" stroke-width="1.5" stroke-linejoin="round"/></svg>';
-    var mouse='<div class="mk-m" style="position:absolute;left:50%;bottom:-2px;transform:translateX(-50%);width:34px;height:20px;border:1.5px solid #555;border-radius:12px 12px 8px 8px;background:#fff;display:'+(nav?'block':'none')+'"><i class="mk-side" style="position:absolute;left:-4px;top:7px;width:5px;height:7px;border-radius:2px;background:#bbb"></i></div>';
-    var tag='<div class="mk-tag" style="position:absolute;left:50%;top:0;transform:translateX(-50%);font:600 15px var(--ui);padding:1px 14px;border-radius:12px;background:#eee;color:#444">原本</div>';
-    el.querySelector('.bf-stage').innerHTML='<div class="mk-st" style="position:relative;height:210px">'+tag+left+right+mouse+cur+'</div>';};
-  function mineTick(t){var P=PAGES[idx],nav=P.stage==='nav',t1=t%8,now=t1>=4,u=now?t1-4:t1,st=el.querySelector('.mk-st');if(!st)return;
-    var $=function(q){return st.querySelectorAll(q);},HL='#f4e2a4';
+    var cursor='<svg class="mk-cur" viewBox="0 0 24 24" style="position:absolute;width:20px;height:20px;z-index:6;filter:drop-shadow(0 1px 2px #0004)"><path d="M5 3l14 8-6 1.5L10 19z" fill="#fff" stroke="#222" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+    var col=function(c){return '<div class="mk-c" data-c="'+c+'" style="position:relative;flex:1;min-width:0;transition:none"><div style="text-align:center;margin-bottom:8px"><span class="mk-tag" style="display:inline-block;font:600 15px var(--ui);padding:1px 14px;border-radius:12px;background:'+(c?'#f4e2a4':'#e6e6e6')+';color:#333">'+(c?'現在':'原本')+'</span></div><div class="mk-in" style="position:relative;height:150px">'+
+      '<div class="mk-L" style="position:absolute;left:0;top:14px;width:48%;height:118px;border:1px solid rgba(0,0,0,.3);border-radius:8px;padding:3px 8px;box-sizing:border-box;background:#fff;overflow:hidden"><div style="position:absolute;top:-16px;left:0;font:12px var(--ui);color:#777">正文</div>'+
+      heads.map(function(h,k){return '<div class="mk-h" data-h="'+k+'" style="font:13px/1.4 var(--ui);margin-top:'+(k?1:0)+'px;padding:0 4px;border-radius:4px;color:#222;display:inline-block">'+h+'</div>'+bar(70+k*8);}).join('')+
+      '<div class="mk-out" style="position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(235,235,235,.96);font:13px var(--ui);color:#555;text-align:center">離開了<br>這個頁面</div></div>'+
+      '<div class="mk-R" style="position:absolute;right:0;top:14px;width:48%;height:118px;border:1px solid rgba(0,0,0,.3);border-radius:8px;box-sizing:border-box;background:#fff"><div style="position:absolute;top:-16px;left:0;font:12px var(--ui);color:#777">科判</div>'+node(0,nav?'甲一':'瑜伽師地論')+node(1,nav?'乙三':'庚層')+node(2,'庚一')+'<div class="mk-s" style="position:absolute;left:50%;top:40px;transform:translateX(-50%);font:12px var(--ui);color:#888;white-space:nowrap">（分九）</div></div>'+
+      (nav?'<div class="mk-m" style="position:absolute;left:50%;bottom:-4px;transform:translateX(-50%);width:30px;height:18px;border:1.5px solid #555;border-radius:11px 11px 7px 7px;background:#fff"><i class="mk-side" style="position:absolute;left:-4px;top:6px;width:5px;height:7px;border-radius:2px;background:#bbb"></i></div>':'')+cursor+'</div></div>';};
+    el.querySelector('.bf-stage').innerHTML='<div class="mk-st" style="display:flex;gap:14px;align-items:flex-start;padding:0 4px">'+col(0)+col(1)+'</div>';};
+  function mineTick(t){var P=PAGES[idx],nav=P.stage==='nav',t1=t%8,st=el.querySelector('.mk-st');if(!st)return;var HL='#f4e2a4';
     el.querySelectorAll('.bf-list li').forEach(function(li,k){var d=P.TX[k],v=Math.max(0,Math.min(1,(t-d)/0.45));li.style.setProperty('animation','none','important');li.style.opacity=v;li.style.transform='translateY('+(8*(1-v))+'px)';});
-    var tag=st.querySelector('.mk-tag');tag.textContent=now?'現在':'原本';tag.style.background=now?'#f4e2a4':'#eee';
-    var Hs=$('.mk-h'),Ns=$('.mk-n'),out=st.querySelector('.mk-out'),sm=st.querySelector('.mk-s'),cu=st.querySelector('.mk-cur'),R=st.getBoundingClientRect();
-    function posOf(e,fx,fy){var r=e.getBoundingClientRect();return [r.left-R.left+r.width*fx,r.top-R.top+r.height*fy];}
-    var tgt=Hs[2],hp=posOf(tgt,.7,.6),sx=R.width*.5,sy=R.height*.95,x,y,press=false,clicked=false,backed=false;
-    if(!nav){
-      var k=seg(u,[[0,0],[.9,1],[3.5,1],[4,1]]);x=mix(sx,hp[0],k);y=mix(sy,hp[1],k);clicked=u>=1.2;press=u>1.15&&u<1.35;
-      Hs.forEach(function(h,q){h.style.background=(clicked&&q===2)?HL:'';});
-      var show1=now&&clicked;Ns.forEach(function(n,q){var v=now?(clicked?Math.max(0,Math.min(1,(u-1.35-q*.35)/.3)):0):(q===0?1:0);n.style.opacity=v;n.style.background=(now&&q===2&&v>.9)?HL:'#fff';});
-      sm.style.display=now?'none':'block';
-    }else{
-      // 先點「庚一」跳轉，再按滑鼠側鍵（上一頁）。
-      var mp=posOf(st.querySelector('.mk-m'),.5,.5),kx=seg(u,[[0,0],[.8,1],[1.9,1],[2.6,2],[4,2]]);
-      x=kx<=1?mix(sx,hp[0],kx):mix(hp[0],mp[0]-6,kx-1);y=kx<=1?mix(sy,hp[1],kx):mix(hp[1],mp[1]-2,kx-1);
-      var jumped=u>=1.1,backNow=u>=3;clicked=jumped;press=(u>1.05&&u<1.25)||(u>3&&u<3.2);backed=backNow;
-      var cur=backNow?(now?0:2):(jumped?2:0);
-      Hs.forEach(function(h,q){h.style.background=(q===cur)?HL:'';});
-      Ns.forEach(function(n,q){n.style.opacity=1;n.style.background=(q===cur&&(jumped))?HL:'#fff';if(!jumped)n.style.background=q===0?HL:'#fff';});
-      sm.style.display='none';out.style.display=(backNow&&!now)?'flex':'none';
-      st.querySelector('.mk-side').style.background=press&&u>3?'#d9a62e':'#bbb';
-    }
-    cu.style.left=x+'px';cu.style.top=y+'px';cu.style.transform='scale('+(press?.82:1)+')';cu.style.opacity=seg(u,[[0,0],[.25,1],[3.6,1],[4,0]]);
+    st.querySelectorAll('.mk-c').forEach(function(C){var c=+C.dataset.c,act=c===0?t1<4:t1>=4,u=act?(c===0?t1:t1-4):(c===0?3.9:0),now=c===1;
+      C.style.opacity=act?1:.28;C.style.filter=act?'':'grayscale(1)';
+      var Hs=C.querySelectorAll('.mk-h'),Ns=C.querySelectorAll('.mk-n'),out=C.querySelector('.mk-out'),sm=C.querySelector('.mk-s'),cu=C.querySelector('.mk-cur'),in_=C.querySelector('.mk-in'),R=in_.getBoundingClientRect();
+      function pos(e,fx,fy){var r=e.getBoundingClientRect();return [r.left-R.left+r.width*fx,r.top-R.top+r.height*fy];}
+      var hp=pos(Hs[2],.7,.6),sx=R.width*.5,sy=R.height*.95,x,y,press=false;
+      if(!nav){var k=seg(u,[[0,0],[.9,1],[4,1]]);x=mix(sx,hp[0],k);y=mix(sy,hp[1],k);var clicked=u>=1.2;press=u>1.15&&u<1.35;
+        Hs.forEach(function(h,q){h.style.background=(clicked&&q===2)?HL:'';});
+        Ns.forEach(function(n,q){var v=now?(clicked?Math.max(0,Math.min(1,(u-1.35-q*.35)/.3)):0):(q===0?1:0);n.style.opacity=v;n.style.background=(now&&q===2&&v>.9)?HL:'#fff';});
+        sm.style.display=now?'none':'block';
+      }else{var mp=pos(C.querySelector('.mk-m'),.5,.5),kx=seg(u,[[0,0],[.8,1],[1.9,1],[2.6,2],[4,2]]);
+        x=kx<=1?mix(sx,hp[0],kx):mix(hp[0],mp[0]-5,kx-1);y=kx<=1?mix(sy,hp[1],kx):mix(hp[1],mp[1]-2,kx-1);
+        var jumped=u>=1.1,backNow=u>=3,cur=backNow?(now?0:2):(jumped?2:0);press=(u>1.05&&u<1.25)||(u>3&&u<3.2);
+        Hs.forEach(function(h,q){h.style.background=q===cur?HL:'';});Ns.forEach(function(n,q){n.style.opacity=1;n.style.background=q===cur?HL:'#fff';});
+        sm.style.display='none';out.style.display=(backNow&&!now)?'flex':'none';C.querySelector('.mk-side').style.background=(u>3&&u<3.3)?'#d9a62e':'#bbb';}
+      cu.style.left=x+'px';cu.style.top=y+'px';cu.style.transform='scale('+(press?.82:1)+')';cu.style.opacity=act?seg(u,[[0,0],[.25,1],[3.6,1],[4,0]]):0;});
   }
   function close(){window.__releaseNotificationPending=false;if(window.__markReleaseRead)window.__markReleaseRead();el.remove();if(previousFocus&&previousFocus.isConnected)previousFocus.focus({preventScroll:true});}
   el.querySelector('[data-u=prev]').onclick=function(){show(idx?idx-1:0);};
