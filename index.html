@@ -7877,9 +7877,9 @@ window.__updAnim=function(){
   if(document.getElementById('updAnim'))return;
   var touch=!!window.__mobile22Device||navigator.maxTouchPoints>0;
   var PAGES=[
-    {ts:'v2.4.0',h:'點一下標題，展開科判脈絡',stage:'click',mine:1,TX:[1.5,5.5],
+    {ts:'v2.4.0　bug 修正',h:'點一下標題，展開科判脈絡',stage:'click',mine:1,TX:[1.5,5.5],
      li:['本來：點一下，科判只會停留在上層脈絡。','現在：點一下，科判會對應到正確脈絡。']},
-    {ts:'v2.4.0',h:'滑鼠上下頁',stage:'nav',mine:1,TX:[2.6,6.6],
+    {ts:'v2.4.0　新增功能',h:'滑鼠上下頁',stage:'nav',mine:1,TX:[2.6,6.6],
      li:['本來：按下滑鼠上下頁，會跳離剛剛閱讀頁面。','現在：游標在哪個欄位，點上下頁就可以追蹤回剛剛閱讀頁面。']}
   ];
   var el=document.createElement('div');el.className='ua ha'+(touch?' mobile22':'');el.id='updAnim';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','v2.4.0 更新');
