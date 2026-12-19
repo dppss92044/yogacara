@@ -7878,9 +7878,9 @@ window.__updAnim=function(){
   var touch=!!window.__mobile22Device||navigator.maxTouchPoints>0;
   var PAGES=[
     {ts:'v2.4.0',h:'點一下標題，展開科判脈絡',stage:'click',mine:1,TX:[1.5,5.5],
-     li:['原本：點一下，科判欄不動。','現在：點一下，科判欄展開脈絡。']},
-    {ts:'v2.4.0',h:'滑鼠上一頁／下一頁',stage:'nav',mine:1,TX:[2.6,6.6],
-     li:['原本：側鍵上一頁，會離開頁面。','現在：游標在哪個版面，就回到那個版面跳轉前的樣子。']}
+     li:['本來：點一下，科判只會停留在上層脈絡。','現在：點一下，科判會對應到正確脈絡。']},
+    {ts:'v2.4.0',h:'滑鼠上下頁',stage:'nav',mine:1,TX:[2.6,6.6],
+     li:['本來：按下滑鼠上下頁，會跳離剛剛閱讀頁面。','現在：游標在哪個欄位，點上下頁就可以追蹤回剛剛閱讀頁面。']}
   ];
   var el=document.createElement('div');el.className='ua ha'+(touch?' mobile22':'');el.id='updAnim';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','v2.4.0 更新');
   el.innerHTML='<div class="ua-card ha-card bf-scope" style="position:relative"><div class="ua-off" style="position:absolute;top:16px;right:20px;font-size:11px;line-height:1.3;color:var(--muted,#888);opacity:.85">關閉版本通知：設定/版本/關閉</div><div class="ua-ts"></div><h3 class="ha-h"></h3><div class="bf-stage" aria-hidden="true"></div><ul class="bf-list"></ul><div class="ua-b ha-b"><button type="button" data-u="prev">上一頁</button><div class="bf-dots" aria-hidden="true"><i></i><i></i></div><button type="button" class="go" data-u="next">下一頁</button></div></div>';
