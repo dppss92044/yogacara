@@ -5670,8 +5670,8 @@ box.querySelector('.km-tour-off').addEventListener('change',function(){try{if(th
         mmWire();
         box.addEventListener('pointerleave',function(){if(emb&&!embSync&&selI>=0){selI=-1;req();}});
         document.addEventListener('dblclick',function(e){if(!emb||!box||box.hidden||box.contains(e.target))return;embForce=true;embLast=null;},true);
-        // W053：電腦版雙擊正文標題，右側半頁科判圖立即展開該標題的脈絡（上層祖先），即使鎖定／未開自動追蹤也一樣。
-        document.addEventListener('dblclick',function(e){if(!emb||!box||box.hidden||!e.target.closest)return;var kn=e.target.closest('.reading-volume .txt .kn[data-kn]');if(!kn||kn.closest('.linked-heading'))return;var c=+kn.dataset.kn,j=+kn.closest('.reading-volume').dataset.juan;if(!(c>=0)||!NN[c]||c>=VR||!model||!model.n)return;embSkip=0;embLast={c:c,e:edKey,j:j};embForce=false;try{followJourney(c,j);}catch(x){}});
+        // W053：電腦版單擊正文標題，右側半頁科判圖立即展開該標題的脈絡（上層祖先），即使鎖定／未開自動追蹤也一樣。
+        document.addEventListener('click',function(e){if(!emb||!box||box.hidden||!e.target.closest)return;var kn=e.target.closest('.reading-volume .txt .kn[data-kn]');if(!kn||kn.closest('.linked-heading'))return;var c=+kn.dataset.kn,j=+kn.closest('.reading-volume').dataset.juan;if(!(c>=0)||!NN[c]||c>=VR||!model||!model.n)return;embSkip=0;embLast={c:c,e:edKey,j:j};embForce=false;try{followJourney(c,j);}catch(x){}});
         box.querySelector('.km-eopt').addEventListener('click',function(e){var b=e.target.closest('[data-eo]');if(!b)return;e.stopPropagation();var k=b.dataset.eo;
           if(k==='sync'){embSync=!embSync;if(embSync){embLast=null;embSkip=0;}else ++animId;try{localStorage.setItem('km-emb-sync',embSync?'1':'0');}catch(x){}eoSync();if(window.__setTrack)window.__setTrack(embSync);return;}
           if(k==='lab'){if(ST.lab){ST.lastLab=ST.lab;ST.lab=0;}else ST.lab=ST.lastLab||1;}else ST.compact=ST.compact?0:1;
@@ -6776,7 +6776,7 @@ input,select,textarea,button{border-radius:8px}
   setInterval(function(){var p=$('panel');if(p)document.documentElement.style.setProperty('--ct-bg',getComputedStyle(p).backgroundColor);},800);
   // ---- 滑鼠停留兩秒：小說明框 ----
   var TIPS=[
-    ['.reading-volume .txt .kn[data-kn]','單擊：定位此標題。雙擊：右側半頁科判圖展開這個標題的脈絡'],
+    ['.reading-volume .txt .kn[data-kn]','點一下：定位此標題，右側半頁科判圖同時展開它的脈絡'],
     ['#menuBtn','功能列表：版本、內文、介面、字體、匯出等'],['#swapPanes','左右置換內文與科判表'],
     ['#editionBtn','切換大藏經版／韓清淨科判'],['.edition-choice[data-edition=zang]','大藏經原文與藏經科判表'],['.edition-choice[data-edition=hk]','韓清淨科判、披尋記與法師註解'],
     ['#labelBtn','科標顯示干支或章節'],['#contentBtn','選擇正文要顯示的科判、披尋記、法師釋、辭典'],['#detailedTourBtn','一步一步介紹各項功能'],
